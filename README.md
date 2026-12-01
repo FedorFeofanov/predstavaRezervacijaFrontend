@@ -30,7 +30,7 @@ npm run dev
 Никаких `fetch`/`axios` в компонентах. Использовать сгенерированные хуки:
 
 ```tsx
-import { useGetUsers, useCreateUser } from '@/api/generated'
+import { useGetUsers, useCreateUser } from '../api/generated'
 
 const { data, isLoading } = useGetUsers()
 const create = useCreateUser()
@@ -44,9 +44,9 @@ create.mutate({ data: { ... } })
 ```
 src/
   api/          client.ts (axios+токен), errors.ts, generated.ts (не трогать)
-  lib/token.ts  единственное место, где работаем с токеном
+  utils/token.ts  единственное место, где работаем с токеном
   constants/    routes.ts, все пути тут
-  components/   Layout, ProtectedRoute
+  components/   Layout, ProtectedRoute, и другие компоненты
   pages/        страницы
   App.tsx       роутер
 ```
