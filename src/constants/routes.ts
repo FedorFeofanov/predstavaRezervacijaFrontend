@@ -1,4 +1,1 @@
-export const ROUTES = {
-  HOME: '/',
-  LOGIN: '/login',
-} as const
+export const ROUTES = { HOME: '/', ADMIN: '/admin', LOGIN: '/admin/login' } as const

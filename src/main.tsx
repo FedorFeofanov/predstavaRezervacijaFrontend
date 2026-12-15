@@ -1,3 +1,8 @@
+import '@fontsource-variable/dm-sans'
+import '@fontsource-variable/playfair-display'
+import '@fontsource-variable/playfair-display/wght-italic.css'
+import './index.css'
+import './App.css'
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query'

@@ -1,49 +1,27 @@
-import { useState, type FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useLogin } from '../api/generated'
 import { tokenStorage } from '../utils/token'
 import { ROUTES } from '../constants/routes'
 
 export function Login() {
-  const [nickname, setNickname] = useState('')
-  const [password, setPassword] = useState('')
-
-
   const navigate = useNavigate()
-  const login = useLogin({
-    mutation: {
-      onSuccess: (data) => {
-        tokenStorage.set(data.token)
-        navigate(ROUTES.HOME)
-      },
+  const login = useLogin({ mutation: {
+    onSuccess: ({ token }) => {
+      tokenStorage.set(token)
+      navigate(ROUTES.ADMIN, { replace: true })
     },
-  })
-
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault()
-    login.mutate({data: {nickname: nickname, password: password}})
-    console.log({ nickname, password })
-  }
-
-  return (
-    <form onSubmit={onSubmit} style={{ maxWidth: 320, margin: '80px auto', display: 'grid', gap: 12 }}>
-      <h1>Вход</h1>
-      <input
-        placeholder="Никнейм"
-        value={nickname}
-        onChange={(e) => setNickname(e.target.value)}
-        autoComplete="username"
-        required
-      />
-      <input
-        type="password"
-        placeholder="Пароль"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        autoComplete="current-password"
-        required
-      />
-      <button type="submit" disabled={login.isPending}>Войти</button>
+  } })
+  return <section className="paper login">
+    <h2>Box office sign in</h2>
+    <form onSubmit={e => {
+      e.preventDefault()
+      const form = new FormData(e.currentTarget)
+      login.mutate({ data: { nickname: String(form.get('nickname')), password: String(form.get('password')) } })
+    }}>
+      <label>Username<input required name="nickname" autoComplete="username" /></label>
+      <label>Password<input required type="password" name="password" autoComplete="current-password" /></label>
+      <button className="primary" disabled={login.isPending}>Sign in</button>
+      <Link to="/">Back to reservations</Link>
     </form>
-  )
+  </section>
 }

@@ -1,55 +1,25 @@
-# Frontend
+# Theatre reservations
 
-React + TypeScript + Vite. API-хуки и типы генерируются из OpenAPI бэка (orval).
+React, TypeScript and Vite with React Query and an Orval-generated API client.
 
-## Первый запуск
+## Run locally
 
-```bash
-npm i
-cp .env.example .env
-# запустить бэк и в .env вписать адрес 
-npm run gen:api
+Start the FastAPI backend on 127.0.0.1 port 8000 after applying migrations. Configure the performance and the email sender in the backend .env. The backend README covers account creation and development email previews.
+
+```powershell
+npm ci
 npm run dev
 ```
 
-## Команды
+Use [the reservation form](http://localhost:5173/), the private /ticket link from the email or [the admin panel](http://localhost:5173/admin). The form refreshes availability every 15 seconds and when the window regains focus. The backend rechecks capacity on submission.
 
-| Команда | Что делает                                                             |
-|---|------------------------------------------------------------------------|
-| `npm run dev` | Запускает фронт (запросы на `/api` проксируются на бэк `:8000`)        |
-| `npm run gen:api` | Генерирует `src/api/generated.ts` из юрла что вписан в `orval.config.ts` |
-| `npm run build` | Продакшн-сборка                                                        |
+## Update and deploy
 
-## Если поменялся бэк
+- Run `npm run gen:api` with FastAPI running to refresh src/api/generated.ts from its OpenAPI document. Keep custom request and authentication handling in src/api/client.ts.
+- Run `npm run lint` and `npm run build`. Serve dist over HTTPS with a fallback to index.html for React Router URLs, including /ticket and /admin.
+- Vite proxies /api to the backend during development. Configure the production web server to do the same with the /api prefix stripped, or set VITE_API_URL to the API origin before building. Set FRONTEND_URL on the backend to the public site origin.
+- The title, location, time, date and capacity come from the backend. The design uses locally served Playfair Display and DM Sans fonts and Lucide icons.
 
-Запустить бэк и выполнить `npm run gen:api`. Файл `generated.ts` лежит в git,
-руками его не править. Если TS стал ругаться, значит API изменился.
+## Artwork
 
-## Как работать с API
-
-Никаких `fetch`/`axios` в компонентах. Использовать сгенерированные хуки:
-
-```tsx
-import { useGetUsers, useCreateUser } from '../api/generated'
-
-const { data, isLoading } = useGetUsers()
-const create = useCreateUser()
-create.mutate({ data: { ... } })
-```
-
-Ошибки с бэка (`detail`) показываются тостом автоматически, обрабатывать их не нужно.
-
-## Структура
-
-```
-src/
-  api/          client.ts (axios+токен), errors.ts, generated.ts (не трогать)
-  utils/token.ts  единственное место, где работаем с токеном
-  constants/    routes.ts, все пути тут
-  components/   Layout, ProtectedRoute, и другие компоненты
-  pages/        страницы
-  App.tsx       роутер
-```
-
-Новая страница: создать в `pages/`, добавить путь в `constants/routes.ts`,
-добавить в роутер в `App.tsx` (закрытые страницы идут внутри `ProtectedRoute`).
+Original SVG artwork in public/christmas-tree.svg, public/forest.svg and public/snow.svg forms the holiday backdrop. The form and ticket share the same floating panel.
