@@ -1,70 +1,8 @@
-.stage {
-  display: grid;
-  min-height: 100svh;
-  position: relative;
-  isolation: isolate;
-  grid-template-columns: minmax(0, 33vw) minmax(385px, 465px);
-  align-items: center;
-  justify-content: center;
-  column-gap: clamp(42px, 5vw, 108px);
-  padding: 72px 4vw 84px 20vw;
-  background:
-    url('/forest.svg') center bottom / 100% min(35%, 430px) no-repeat,
-    url('/snow.svg') center top / 680px auto,
-    radial-gradient(ellipse at 36% 86%, #215b4a, transparent 69%),
-    linear-gradient(120deg, #092c25, #0a382c 60%, #05271f);
-}
-.stage::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  bottom: 0;
-  left: 10.5%;
-  transform: translateX(-50%);
-  width: min(34vw, 57svh);
-  aspect-ratio: 540/840;
-  background: url('/christmas-tree.svg') center / contain no-repeat;
-}
-.poster {
-  color: #fffbef;
-  text-align: center;
-  min-width: 0;
-}
-.brand, .details > span, .eyebrow, .note, .availability {
+.note, .availability {
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.brand {
-  position: absolute;
-  left: 4vw;
-  top: 32px;
-  gap: 12px;
-  font: 500 24px/1.2 var(--serif);
-  letter-spacing: -.03em;
-}
-.eyebrow {
-  text-transform: uppercase;
-  font-size: clamp(11px, .92vw, 15px);
-  letter-spacing: .2em;
-  font-weight: 600;
-  gap: 16px;
-  color: #eedbb5;
-}
-.eyebrow::before, .eyebrow::after { content: ''; height: 1px; width: 35px; background: currentColor }
-h1 {
-  font: 400 min(7.6vw, 14vh)/1.05 var(--serif);
-  margin: 16px 0 40px;
-  letter-spacing: -.05em;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
-h1 em { display: block; font-weight: 400; letter-spacing: -.045em; color: #f2d79e }
-.long-title { font-size: 5vw }
-.details { display: grid; gap: 12px; font-size: clamp(15px, 1.2vw, 20px) }
-.details > span { gap: 12px }
-.details svg { color: #ebd9af; width: 20px; height: 20px }
-.sep { margin: 0 -5px }
 .center, .admin-shell {
   display: grid;
   align-items: center;
@@ -83,7 +21,8 @@ h1 em { display: block; font-weight: 400; letter-spacing: -.045em; color: #f2d79
   text-align: center;
   padding: 38px clamp(28px, 3vw, 44px) 32px;
   border-radius: 18px;
-  box-shadow: 0 20px 55px #01181250;
+  box-shadow: 0 15px 48px #193d692b;
+  border: 1px solid #deebf7;
 }
 .desk > .paper > h2 { font-size: clamp(31px, 2.55vw, 36px); line-height: 1.2 }
 .availability { margin: 11px 0 24px; padding-bottom: 23px; border-bottom: 1px solid #d5d9cf; font-size: 15px; gap: 9px; color: #356345; font-weight: 500 }
@@ -98,9 +37,9 @@ h1 em { display: block; font-weight: 400; letter-spacing: -.045em; color: #f2d79
 .result > svg { width: 38px; height: 38px; color: var(--pine); margin-bottom: 16px }
 .result .primary, dialog > .primary { margin-top: 14px; width: 100% }
 .result .call { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-size: 19px; text-decoration: none; margin: 0 }
-.call:hover { background: #1b5947 }
-.result hr { margin: 30px 0; border: none; border-top: 1px dashed #8c9b8e }
-.stub { font-size: 20px; margin-top: 8px }
+.result hr { margin: 30px 0; border: none; border-top: 1px dashed #d5ae5e }
+.result h3 { font-family: inherit; font-weight: 750 }
+.stub { font-size: 20px; font-weight: 600; margin-top: 8px }
 dialog.paper, .login { width: min(430px, 93vw); border: none; border-radius: 8px; padding: 36px 30px 30px }
 dialog::backdrop { background: #011d17a8 }
 dialog h2 { font-size: 29px; margin: 8px 0 22px }
@@ -125,51 +64,7 @@ th { background: #e4ebe3 }
 .confirm-row svg { width: 16px; height: 16px }
 .confirmed { color: #286044 }
 .pending { color: #815f20 }
-@media (max-width: 1130px) {
-  .stage { grid-template-columns: minmax(0, 1fr) 390px; padding-left: 19vw; gap: 3vw }
-  .stage::before { left: 9%; width: 35vw }
-  .eyebrow { gap: 10px }
-  .eyebrow::before, .eyebrow::after { width: 24px }
-  h1 { font-size: 7.45vw }
-  .long-title { font-size: 5vw }
-  .details { font-size: 14px }
-}
 @media (max-width: 940px) {
-  .stage {
-    grid-template-columns: minmax(0, 440px);
-    align-content: center;
-    gap: 30px;
-    padding: 85px 18px 70px;
-    background-size: 100% 170px, 540px auto, auto, auto;
-    background-position: center bottom, calc(50% + 136px) 60px, center, center;
-  }
-  /* Crop the enlarged tree along the left edge and behind the form. */
-  .stage::before {
-    grid-row: auto / 2;
-    top: 36px;
-    bottom: -90px;
-    left: 0;
-    width: clamp(245px, 72vw, 435px);
-    aspect-ratio: auto;
-    transform: none;
-    /* Keep the branches clear of the centered event details on narrow screens. */
-    mask-image:
-      linear-gradient(black calc(100% - 52px), transparent),
-      linear-gradient(to right, black calc(50vw - 130px), transparent calc(50vw - 106px));
-    mask-composite: intersect;
-    background-position: calc(100% + 10px) top;
-    background-size: 200% auto;
-  }
-  .brand { top: 21px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 20px; gap: 9px }
-  .brand img { width: 27px; height: 32px }
-  h1 { font-size: clamp(51px, 13vw, 72px); margin: 8px 0 21px }
-  .long-title { font-size: clamp(32px, 8.5vw, 48px) }
-  .eyebrow { font-size: 10px; gap: 10px }
-  .eyebrow::before, .eyebrow::after { width: 16px }
-  .details { font-size: 14px; gap: 6px }
-  .details > span { gap: 9px }
-  .sep { margin: 0 -3px }
-  .details svg { width: 16px; height: 16px }
   .desk > .paper { padding: 28px 24px 24px }
   .desk > .paper > h2 { font-size: 30px }
   .availability { font-size: 14px; margin: 9px 0 20px; padding-bottom: 18px }
@@ -180,17 +75,86 @@ th { background: #e4ebe3 }
 }
 @media (max-width: 380px) {
   .desk > .paper > h2 { font-size: 27px }
-  .stage { padding-inline: 12px }
   .desk > .paper, dialog.paper { padding-inline: 18px }
-  .eyebrow { font-size: 9px; letter-spacing: .14em }
-  .details { font-size: 13px }
+}
+.reservation-page {
+  --pine: #095329;
+  --paper: #fff;
+  --ink: #152f3e;
+  --border: #b7c9da;
+  display: grid;
+  grid-template-columns: minmax(0, clamp(400px, (100svh - 56px) * 1022 / 1536, 660px)) clamp(354px, 42vw, 466px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 5vw, 86px);
+  min-height: 100svh;
+  padding: 28px 4vw;
+  isolation: isolate;
+  position: relative;
+  background:
+    url('/snow.svg') center top / 480px auto,
+    url('/snow.svg') left 80px / 740px auto,
+    linear-gradient(#4675ad, #97bfe6 46%, #e2effc 85%, #fff);
+}
+.reservation-page::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: min(32%, 25vw, 340px);
+  background: linear-gradient(#699ac3, #fff);
+  mask: url('/forest.svg') center bottom / 100% 100% no-repeat;
+}
+.event-poster {
+  margin: 0;
+  font: inherit;
+  letter-spacing: normal;
+  box-shadow: 0 14px 42px #183e6e3d;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.event-poster img { display: block; width: 100%; height: auto }
+.reservation-page h2 { font-family: inherit; font-weight: 800 }
+.reservation-page .availability {
+  font-weight: 650;
+  color: var(--pine);
+  border-color: #efd49a;
+}
+.reservation-page .availability::before { background: #178348 }
+.reservation-page label { font-weight: 650 }
+.reservation-page input:not([type=number]) { background: #f9fcff; border-radius: 9px }
+.reservation-page input::placeholder { color: #65798b }
+.reservation-page .stepper button { border-color: #8ab59c }
+.reservation-page .primary {
+  background: linear-gradient(#d61623, #b00411);
+  border-radius: 10px;
+  box-shadow: 0 4px 10px #ab071320;
+  font-weight: 750;
+}
+.reservation-page .primary:not(:disabled):hover { background: #a50814 }
+.reservation-page .note { color: #52677b }
+.reservation-page dialog::backdrop { background: #0f2c50a8 }
+@media (max-width: 820px) {
+  .reservation-page {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 18px;
+    padding: 0 0 32px;
+    background: url('/snow.svg') center bottom / 440px auto, linear-gradient(#eef5ff 45%, #b2d2f3);
+  }
+  .event-poster { border-radius: 0; box-shadow: none }
+  .reservation-page .desk { width: min(466px, 100% - 28px); justify-self: center }
 }
 @media print {
-  .stage, .poster, .desk, .desk > .paper { display: block; background: white; padding: 12px; color: black; box-shadow: none }
-  .stage::before, .brand img, button { display: none }
-  .brand { position: static; transform: none }
-  .poster *, .paper * { color: black }
-  h1 { font-size: 40px; margin-block: 12px }
-  h1 em { display: inline }
-  .eyebrow { margin-top: 12px }
+  .reservation-page, .desk > .paper {
+    display: block;
+    min-height: 0;
+    background: white;
+    padding: 12px;
+    box-shadow: none;
+  }
+  .reservation-page::before, button { display: none }
+  .event-poster { width: 45%; margin: 0 auto 16px; box-shadow: none }
+  .reservation-page .desk { width: 100% }
+  .paper * { color: black }
 }

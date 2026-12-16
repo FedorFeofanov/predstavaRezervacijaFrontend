@@ -1,39 +1,28 @@
 import { Outlet, useLocation } from 'react-router-dom'
-import { CalendarDays, MapPin } from 'lucide-react'
 import { useGetShow } from '../api/generated'
 
 export function Layout() {
-  const admin = useLocation().pathname.startsWith('/admin')
+  const { pathname } = useLocation()
+  const admin = pathname.startsWith('/admin')
   const { data, isError, refetch } = useGetShow({ query: {
     refetchInterval: 15000, refetchOnWindowFocus: true, enabled: !admin,
   } })
 
   if (admin) return <main className="admin-shell"><Outlet /></main>
-  if (!data) return <main className="center"><div className="paper">
+  const content = data ? <Outlet context={data} /> : <div className="paper" role="status">
     {isError ? <><p>Nismo uspeli da učitamo podatke o predstavi.</p><button onClick={() => refetch()}>Pokušajte ponovo</button></> : 'Učitavanje predstave…'}
-  </div></main>
+  </div>
 
-  const words = data.title.trim().split(/\s+/)
-  const last = words.length > 1 ? words.pop() : null
   return (
-    <main className="stage">
-      <section className="poster">
-        <div className="brand">
-          <img src="/favicon.svg" width="37" height="40" alt="" />
-          {data.theatre}
-        </div>
-        <div className="show">
-          <div className="eyebrow">Gimnazija Smart</div>
-          <h1 className={data.title.length > 18 ? 'long-title' : ''}>
-            {words.join(' ')}{last && <> <em>{last}</em></>}
-          </h1>
-          <div className="details">
-            <span><CalendarDays />{data.date} <span className="sep">·</span> {data.time}</span>
-            <span><MapPin />{data.venue}</span>
-          </div>
-        </div>
-      </section>
-      <div className="desk"><Outlet context={data} /></div>
+    <main className="reservation-page">
+      <h1 className="event-poster">
+        <picture>
+          <source media="(max-width: 820px)" srcSet="/poster-mobile.png" width="968" height="1107" />
+          <img src="/poster-desktop.png" width="1022" height="1536" fetchPriority="high"
+            alt="Deda Mraz protiv brze pošte — humanitarna predstava učenika Gimnazije Smart za decu iz Bariča. Utorak, 22. decembar u 16 časova, amfiteatar SPENS-a, prvi sprat. Ulaznica je novogodišnji paketić sa slatkišima i igračkom. Uzrast 3+." />
+        </picture>
+      </h1>
+      <div className="desk">{content}</div>
     </main>
   )
 }
