@@ -88,8 +88,6 @@ h1 em { display: block; font-weight: 400; letter-spacing: -.045em; color: #f2d79
 .desk > .paper > h2 { font-size: clamp(31px, 2.55vw, 36px); line-height: 1.2 }
 .availability { margin: 11px 0 24px; padding-bottom: 23px; border-bottom: 1px solid #d5d9cf; font-size: 15px; gap: 9px; color: #356345; font-weight: 500 }
 .availability::before { content: ''; width: 8px; height: 8px; background: #458456; border-radius: 50% }
-.availability.sold { color: #954040 }
-.sold::before { background: currentColor }
 .booking form > .primary { margin-top: 9px; min-height: 55px; font-size: 17px; gap: 14px }
 .booking form > .primary svg { width: 22px; height: 22px }
 .note { color: #546158; font-size: 14px; gap: 8px; justify-content: center; margin-top: 17px }
@@ -99,6 +97,8 @@ h1 em { display: block; font-weight: 400; letter-spacing: -.045em; color: #f2d79
 .booking-contact a { color: var(--pine) }
 .result > svg { width: 38px; height: 38px; color: var(--pine); margin-bottom: 16px }
 .result .primary, dialog > .primary { margin-top: 14px; width: 100% }
+.result .call { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-size: 19px; text-decoration: none; margin: 0 }
+.call:hover { background: #1b5947 }
 .result hr { margin: 30px 0; border: none; border-top: 1px dashed #8c9b8e }
 .stub { font-size: 20px; margin-top: 8px }
 dialog.paper, .login { width: min(430px, 93vw); border: none; border-radius: 8px; padding: 36px 30px 30px }
@@ -120,6 +120,9 @@ td, th { padding: 11px; border-bottom: 1px solid var(--border); min-width: 70px 
 td:nth-child(2), td:nth-child(3) { min-width: 140px; max-width: 270px }
 th:last-child, td:last-child { white-space: nowrap; text-align: right }
 th { background: #e4ebe3 }
+.confirm-row { font-size: 14px; gap: 5px; padding: 8px; background: var(--pine); color: white; border-radius: 5px; margin-right: 6px }
+.confirm-row:hover { background: #1b5947 }
+.confirm-row svg { width: 16px; height: 16px }
 .confirmed { color: #286044 }
 .pending { color: #815f20 }
 @media (max-width: 1130px) {

@@ -80,6 +80,24 @@ export interface Booking {
   seats: number;
 }
 
+export type GuestTicketStatus = typeof GuestTicketStatus[keyof typeof GuestTicketStatus];
+
+
+export const GuestTicketStatus = {
+  pending: 'pending',
+  confirmed: 'confirmed',
+  expired: 'expired',
+} as const;
+
+export interface GuestTicket {
+  expires_at: number;
+  id: number;
+  name: string;
+  seats: number;
+  status: GuestTicketStatus;
+  contact_phone?: string | null;
+}
+
 export type ValidationErrorCtx = { [key: string]: unknown };
 
 export interface ValidationError {
@@ -95,6 +113,7 @@ export interface HTTPValidationError {
 }
 
 export interface Hold {
+  phone_ticket_token?: string | null;
   expires_at: number;
   contact_email: string;
   contact_phone: string;
@@ -114,6 +133,7 @@ export interface Show {
   available: number;
   capacity: number;
   hold_minutes: number;
+  phone_confirmation_min_seats: number;
 }
 
 export type TicketStatus = typeof TicketStatus[keyof typeof TicketStatus];
@@ -134,7 +154,7 @@ export interface Ticket {
 }
 
 export interface TicketKey {
-  /** @pattern ^[a-zA-Z0-9_-]{43}$ */
+  /** @pattern ^(?:[1-9][0-9]{0,8}\.)?[a-zA-Z0-9_-]{43}$ */
   token: string;
 }
 
@@ -490,7 +510,7 @@ export const getTicket = (
 ) => {
 
 
-      return customInstance<Ticket>(
+      return customInstance<GuestTicket>(
       {url: `/ticket`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: ticketKey, signal
@@ -612,6 +632,163 @@ export const useConfirmTicket = <TError = ErrorType<HTTPValidationError>,
       > => {
       return useMutation(getConfirmTicketMutationOptions(options), queryClient);
     }
+
+/**
+ * @summary Confirm Reservation
+ */
+export const confirmReservation = (
+    reservationId: number,
+ options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
+) => {
+
+
+      return customInstance<AdminReservation>(
+      {url: `/admin/reservations/${reservationId}/confirm`, method: 'POST', signal
+    },
+      options);
+    }
+
+
+
+
+export const getConfirmReservationMutationKey = () => ['confirmReservation'] as const;
+
+export const getConfirmReservationMutationOptions = <TError = ErrorType<HTTPValidationError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmReservation>>, TError,ConfirmReservationMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof confirmReservation>>, TError,ConfirmReservationMutationVariables, TContext> => {
+
+const mutationKey = getConfirmReservationMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof confirmReservation>>, ConfirmReservationMutationVariables> = (props) => {
+          const {reservationId} = props ?? {};
+
+          return  confirmReservation(reservationId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ConfirmReservationMutationResult = NonNullable<Awaited<ReturnType<typeof confirmReservation>>>
+
+    export type ConfirmReservationMutationError = ErrorType<HTTPValidationError>
+    export type ConfirmReservationMutationVariables = {reservationId: number}
+
+    /** @summary Confirm Reservation */
+export const useConfirmReservation = <TError = ErrorType<HTTPValidationError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmReservation>>, TError,ConfirmReservationMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof confirmReservation>>,
+        TError,
+        ConfirmReservationMutationVariables,
+        TContext
+      > => {
+      return useMutation(getConfirmReservationMutationOptions(options), queryClient);
+    }
+
+/**
+ * @summary Get Ticket Link
+ */
+export const getTicketLink = (
+    reservationId: number,
+ options?: SecondParameter<typeof customInstance>,signal?: AbortSignal
+) => {
+
+
+      return customInstance<string>(
+      {url: `/admin/reservations/${reservationId}/ticket-link`, method: 'GET', signal
+    },
+      options);
+    }
+
+
+
+
+export const getGetTicketLinkQueryKey = (reservationId: number,) => {
+    return [
+    `/admin/reservations/${reservationId}/ticket-link`
+    ] as const;
+    }
+
+
+export const getGetTicketLinkQueryOptions = <TData = Awaited<ReturnType<typeof getTicketLink>>, TError = ErrorType<HTTPValidationError>>(reservationId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicketLink>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetTicketLinkQueryKey(reservationId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getTicketLink>>> = ({ signal }) => getTicketLink(reservationId, requestOptions, signal);
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: reservationId !== null && reservationId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTicketLink>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetTicketLinkQueryResult = NonNullable<Awaited<ReturnType<typeof getTicketLink>>>
+export type GetTicketLinkQueryError = ErrorType<HTTPValidationError>
+
+
+/** @summary Get Ticket Link */
+export function useGetTicketLink<TData = Awaited<ReturnType<typeof getTicketLink>>, TError = ErrorType<HTTPValidationError>>(
+ reservationId: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicketLink>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getTicketLink>>,
+          TError,
+          Awaited<ReturnType<typeof getTicketLink>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get Ticket Link */
+export function useGetTicketLink<TData = Awaited<ReturnType<typeof getTicketLink>>, TError = ErrorType<HTTPValidationError>>(
+ reservationId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicketLink>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getTicketLink>>,
+          TError,
+          Awaited<ReturnType<typeof getTicketLink>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get Ticket Link */
+export function useGetTicketLink<TData = Awaited<ReturnType<typeof getTicketLink>>, TError = ErrorType<HTTPValidationError>>(
+ reservationId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicketLink>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get Ticket Link */
+export function useGetTicketLink<TData = Awaited<ReturnType<typeof getTicketLink>>, TError = ErrorType<HTTPValidationError>>(
+ reservationId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTicketLink>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetTicketLinkQueryOptions(reservationId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 
 /**
  * @summary List Reservations
