@@ -16,6 +16,9 @@ const router = createBrowserRouter([{
     { path: ROUTES.LOGIN, element: <Login /> },
     { element: <ProtectedRoute />, children: [{ path: ROUTES.ADMIN, element: <Admin /> }] },
   ],
+}, {
+  path: '/privacy-policy',
+  lazy: () => import('./pages/PrivacyPolicy'),
 }])
 
 export default function App() {
