@@ -94,6 +94,9 @@ h1 em { display: block; font-weight: 400; letter-spacing: -.045em; color: #f2d79
 .booking form > .primary svg { width: 22px; height: 22px }
 .note { color: #546158; font-size: 14px; gap: 8px; justify-content: center; margin-top: 17px }
 .note svg { width: 16px; height: 16px }
+.booking-contact { margin: 22px 0; padding-top: 18px; border-top: 1px solid var(--border); line-height: 1.7 }
+.booking-contact p { margin: 0 0 8px; font-weight: 550; line-height: 1.4 }
+.booking-contact a { color: var(--pine) }
 .result > svg { width: 38px; height: 38px; color: var(--pine); margin-bottom: 16px }
 .result .primary, dialog > .primary { margin-top: 14px; width: 100% }
 .result hr { margin: 30px 0; border: none; border-top: 1px dashed #8c9b8e }

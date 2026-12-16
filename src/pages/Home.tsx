@@ -18,12 +18,18 @@ export function Home() {
   } })
   const close = () => { reserve.reset(); setDraft(undefined) }
 
+  const { contact_email: email, contact_phone: phone } = reserve.data ?? {}
   if (reserve.data && draft) return <section className="paper result" role="status">
     <MailCheck />
     <h2>Proverite imejl</h2>
     <p>Poslali smo link na adresu <strong>{draft.email}</strong>.</p>
     <p>Kliknite na „Preuzmite kartu“ i potvrdite rezervaciju za {seatCount(draft.seats)} do <strong>{deadline(reserve.data.expires_at)}</strong>.</p>
-    <p className="muted">Ako ne vidite poruku, proverite neželjenu poštu.</p>
+    <p className="muted">Proverite i folder sa neželjenom poštom.</p>
+    {(email || phone) && <div className="booking-contact">
+      <p>Nije vam stigao imejl? Kontaktirajte nas.</p>
+      {email && <div>Imejl: <a href={`mailto:${email}`}>{email}</a></div>}
+      {phone && <div>Telefon: <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a></div>}
+    </div>}
     <button className="link" onClick={close}>Nazad na rezervacije</button>
   </section>
 

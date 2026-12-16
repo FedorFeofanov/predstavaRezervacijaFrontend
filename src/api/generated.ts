@@ -96,6 +96,8 @@ export interface HTTPValidationError {
 
 export interface Hold {
   expires_at: number;
+  contact_email: string;
+  contact_phone: string;
 }
 
 export interface LoginRequest {
