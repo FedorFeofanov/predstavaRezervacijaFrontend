@@ -4,9 +4,10 @@ import { useQueryClient } from '@tanstack/react-query'
 import { ArrowRight, Clock3, MailCheck } from 'lucide-react'
 import { getGetShowQueryKey, useReserve, type Booking, type Show } from '../api/generated'
 import { getErrorMessage } from '../api/errors'
+import { Form } from '../components/Form'
 import { BookingFields } from '../components/BookingFields'
 import { Modal } from '../components/Modal'
-import { bookingData, deadline, seatCount } from '../utils/booking'
+import { availability, bookingData, deadline, seatCount } from '../utils/booking'
 
 export function Home() {
   const { available, hold_minutes, title } = useOutletContext<Show>()
@@ -19,32 +20,32 @@ export function Home() {
 
   if (reserve.data && draft) return <section className="paper result" role="status">
     <MailCheck />
-    <h2>Check your email</h2>
-    <p>We sent a link to <strong>{draft.email}</strong>.</p>
-    <p>Open “Get your ticket” and confirm your {seatCount(draft.seats)} by <strong>{deadline(reserve.data.expires_at)}</strong>.</p>
-    <p className="muted">If you don’t see the email, check your spam folder.</p>
-    <button className="link" onClick={close}>Back to reservations</button>
+    <h2>Proverite imejl</h2>
+    <p>Poslali smo link na adresu <strong>{draft.email}</strong>.</p>
+    <p>Kliknite na „Preuzmite kartu“ i potvrdite rezervaciju za {seatCount(draft.seats)} do <strong>{deadline(reserve.data.expires_at)}</strong>.</p>
+    <p className="muted">Ako ne vidite poruku, proverite neželjenu poštu.</p>
+    <button className="link" onClick={close}>Nazad na rezervacije</button>
   </section>
 
   return <section className="paper booking">
-    <h2>Reserve your seats</h2>
+    <h2>Rezervacija mesta</h2>
     <div className={'availability' + (!available ? ' sold' : '')} role="status">
-      {available ? seatCount(available) + ' available' : 'No seats available'}
+      {availability(available)}
     </div>
-    <form onSubmit={e => { e.preventDefault(); setDraft(bookingData(e.currentTarget)) }}>
+    <Form onSubmit={e => { e.preventDefault(); setDraft(bookingData(e.currentTarget)) }}>
       <BookingFields max={available} />
-      <button className="primary" disabled={!available}>Reserve seats<ArrowRight /></button>
-    </form>
-    <div className="note"><Clock3 />Seats are held for {hold_minutes} minutes</div>
-    {draft && <Modal title="Confirm seat count" busy={reserve.isPending} close={close}>
-      <p>Hold <strong>{seatCount(draft.seats)}</strong> for <strong>{title}</strong>?</p>
-      <p>We’ll send a link to <strong>{draft.email}</strong>. You’ll have {hold_minutes} minutes to confirm your reservation.</p>
+      <button className="primary" disabled={!available}>Rezervišite mesta<ArrowRight /></button>
+    </Form>
+    <div className="note"><Clock3 />Mesta čuvamo {hold_minutes} minuta</div>
+    {draft && <Modal title="Potvrdite broj mesta" busy={reserve.isPending} close={close}>
+      <p>Želite li da rezervišete <strong>{seatCount(draft.seats)}</strong> za predstavu <strong>„{title}“</strong>?</p>
+      <p>Poslaćemo link na adresu <strong>{draft.email}</strong>. Imate {hold_minutes} minuta da potvrdite rezervaciju.</p>
       {reserve.error && <p className="error" role="alert">{getErrorMessage(reserve.error)}</p>}
-      {available < draft.seats && <p className="error">Only {seatCount(available)} available. Edit your selection.</p>}
+      {available < draft.seats && <p className="error">{availability(available)}. Izmenite broj mesta.</p>}
       <div className="actions">
-        <button className="secondary" disabled={reserve.isPending} onClick={close}>Edit</button>
+        <button className="secondary" disabled={reserve.isPending} onClick={close}>Izmenite</button>
         <button className="primary" disabled={reserve.isPending || available < draft.seats}
-          onClick={() => reserve.mutate({ data: draft })}>{reserve.isPending ? 'Sending…' : 'Send email'}</button>
+          onClick={() => reserve.mutate({ data: draft })}>{reserve.isPending ? 'Slanje…' : 'Pošaljite imejl'}</button>
       </div>
     </Modal>}
   </section>

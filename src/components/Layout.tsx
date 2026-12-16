@@ -10,7 +10,7 @@ export function Layout() {
 
   if (admin) return <main className="admin-shell"><Outlet /></main>
   if (!data) return <main className="center"><div className="paper">
-    {isError ? <><p>We couldn’t load the performance.</p><button onClick={() => refetch()}>Try again</button></> : 'Opening the theatre…'}
+    {isError ? <><p>Nismo uspeli da učitamo podatke o predstavi.</p><button onClick={() => refetch()}>Pokušajte ponovo</button></> : 'Učitavanje predstave…'}
   </div></main>
 
   const words = data.title.trim().split(/\s+/)
@@ -23,7 +23,7 @@ export function Layout() {
           {data.theatre}
         </div>
         <div className="show">
-          <div className="eyebrow">A New Year’s Eve Play</div>
+          <div className="eyebrow">Gimnazija Smart</div>
           <h1 className={data.title.length > 18 ? 'long-title' : ''}>
             {words.join(' ')}{last && <> <em>{last}</em></>}
           </h1>

@@ -12,7 +12,7 @@ export function Modal({ title, children, close, busy }: {
   }, [])
   return <dialog className="paper" ref={ref} aria-labelledby="dialog-title"
     onCancel={e => { e.preventDefault(); if (!busy) close() }}>
-    <button className="icon close" type="button" onClick={close} disabled={busy} aria-label="Close"><X /></button>
+    <button className="icon close" type="button" onClick={close} disabled={busy} aria-label="Zatvori"><X /></button>
     <h2 id="dialog-title">{title}</h2>
     {children}
   </dialog>

@@ -102,7 +102,8 @@ dialog.paper, .login { width: min(430px, 93vw); border: none; border-radius: 8px
 dialog::backdrop { background: #011d17a8 }
 dialog h2 { font-size: 29px; margin: 8px 0 22px }
 .close { position: absolute; top: 7px; right: 7px }
-.actions { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin-top: 24px }
+.actions { display: grid; grid-template-columns: minmax(max-content, 1fr) 2fr; gap: 12px; margin-top: 24px }
+.actions button { padding-inline: 12px; overflow-wrap: normal }
 .admin-shell, .center { min-height: 100svh; background: #e5ebe3; padding: 5vh 3vw }
 .login form { margin-top: 28px; text-align: center }
 .login label { text-align: left }
@@ -134,7 +135,7 @@ th { background: #e4ebe3 }
     gap: 30px;
     padding: 85px 18px 70px;
     background-size: 100% 170px, 540px auto, auto, auto;
-    background-position: center bottom, center 60px, center, center;
+    background-position: center bottom, calc(50% + 136px) 60px, center, center;
   }
   /* Crop the enlarged tree along the left edge and behind the form. */
   .stage::before {
