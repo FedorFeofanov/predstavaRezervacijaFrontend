@@ -64,7 +64,9 @@ export function Admin() {
   async function copyTicketLink(id: number) {
     setCopying(id)
     try {
-      const url = await getTicketLink(id)
+      // Keep the signed ticket fragment, but use the site open in this browser.
+      const { hash } = new URL(await getTicketLink(id), window.location.origin)
+      const url = new URL('/ticket' + hash, window.location.origin).href
       try {
         await navigator.clipboard.writeText(url)
         toast.success(`Link do karte ${ticketId(id)} je kopiran.`)
