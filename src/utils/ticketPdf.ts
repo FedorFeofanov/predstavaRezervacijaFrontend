@@ -39,7 +39,7 @@ export async function downloadTicket(show: Show, ticket: Ticket) {
     content: [
       { text: 'GIMNAZIJA SMART', style: 'label', color: '#fff', characterSpacing: 2 },
       { text: show.title, color: pine, fontSize: 25, bold: true, margin: [0, 40, 0, 12] },
-      { text: `${show.date}  ·  ${show.time}`, color: red, bold: true, fontSize: 14, marginBottom: 7 },
+      { text: `${show.date}  ·  ${show.time}\u00a0h`, color: red, bold: true, fontSize: 14, marginBottom: 7 },
       { text: show.theatre },
       { text: show.venue, marginTop: 3 },
       {

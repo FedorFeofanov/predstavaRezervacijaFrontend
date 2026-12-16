@@ -43,10 +43,10 @@ export function Component() {
         <h2>Ko može da vidi podatke?</h2>
         <p>Ovlašćene osobe koje vode rezervacije mogu da pregledaju, izmene i izvezu spisak rezervacija.
           Osobe koje proveravaju karte na ulazu mogu da vide ime, broj karte i broj mesta.</p>
-        <p>Za slanje imejlova koristimo Brevo. Tom servisu prosleđujemo vašu imejl adresu i sadržaj
-          poruke, uključujući ime, podatke o rezervaciji i privatni link. Prema <a href="https://help.brevo.com/hc/en-us/articles/360001005510-Data-storage-location">podacima servisa Brevo</a>,
-          baze podataka se nalaze u Francuskoj, Nemačkoj i Belgiji. Srbija ove države svrstava među
-          zemlje sa primerenim nivoom zaštite podataka.</p>
+        <p>Za slanje imejlova koristimo Resend. Tom servisu prosleđujemo vašu imejl adresu i sadržaj
+          poruke, uključujući ime, podatke o rezervaciji i privatni link. Resend čuva podatke
+          o porukama u Sjedinjenim Američkim Državama. Više informacija o prenosu i zaštiti
+          podataka možete pronaći u <a href="https://resend.com/legal/dpa">uslovima obrade podataka servisa Resend</a>.</p>
         <p><strong>Čuvajte link do karte.</strong> Svako ko ga ima može da vidi ime i podatke o rezervaciji,
           a nakon potvrde može i da preuzme kartu. Imejl adresa se ne prikazuje na karti.</p>
       </section>
@@ -56,6 +56,8 @@ export function Component() {
         <p>Podatke o rezervacijama čuvamo <strong>dve nedelje</strong>. Ako rezervaciju ne potvrdite
           u roku od 15 minuta, mesta se oslobađaju. Za evidenciju istekle rezervacije važi isti
           rok čuvanja od dve nedelje.</p>
+        <p>Za podatke o poslatim imejlovima važi zaseban rok. Prema <a href="https://resend.com/security/gdpr">pravilima servisa Resend</a>,
+          na paketima Free, Pro i Scale servis čuva poruke i evidenciju dostave 30 dana.</p>
         <p>Brisanje rezervacije iz sistema ne uklanja poruke iz vašeg poštanskog sandučeta
           ni PDF kartu koju ste sačuvali na uređaju.</p>
       </section>
